@@ -2,15 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:shv_flutter_getx_design_pattern/app/cores/network/api_network_service_impl.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/auth/login/login_binding.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/auth/login/login_view.dart';
+import 'package:shv_flutter_getx_design_pattern/app/moduls/auth/repository/auth_repository.dart';
+import 'package:shv_flutter_getx_design_pattern/app/moduls/auth/repository/auth_repository_impl.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/home/home_binding.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/home/home_view.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/splash/splash_binding.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/splash/splash_view.dart';
 
+import 'app/cores/network/api_network_service.dart';
+
 Future<void> main() async {
   await GetStorage.init();
+  Get.lazyPut<ApiNetworkService>(() => ApiNetworkServiceImpl());
+  Get.lazyPut<AuthRepository>(() => AuthRepositoryImpl());
   runApp(const MyApp());
 }
 
