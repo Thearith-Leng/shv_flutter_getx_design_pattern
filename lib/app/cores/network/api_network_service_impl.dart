@@ -84,10 +84,10 @@ class ApiNetworkServiceImpl extends ApiNetworkService {
   }
 
   @override
-  Future get(String url) async {
+  Future get(String uri) async {
     dynamic responseBody;
     //Url
-    var url = Uri.parse(ConstantUri.refreshPath);
+    var url = Uri.parse(uri);
     //Call to api
     headers["Authorization"] = "Bearer ${AccessToken.getToken()}";
     var response = await httpClient.get(url, headers: headers);

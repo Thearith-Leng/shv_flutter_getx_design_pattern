@@ -31,7 +31,8 @@ class RegisterController extends GetxController {
     isConfirmPasswordHidden.value = !isConfirmPasswordHidden.value;
   }
 
-  @override void onClose() {
+  @override
+  void onClose() {
     firstNameController.value.dispose();
     lastNameController.value.dispose();
     usernameController.value.dispose();

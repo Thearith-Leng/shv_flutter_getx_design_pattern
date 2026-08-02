@@ -13,6 +13,8 @@ import 'package:shv_flutter_getx_design_pattern/app/moduls/post/post_binding.dar
 import 'package:shv_flutter_getx_design_pattern/app/moduls/post/post_view.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/auth/register/register_binding.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/auth/register/register_view.dart';
+import 'package:shv_flutter_getx_design_pattern/app/moduls/post/repository/post_repository.dart';
+import 'package:shv_flutter_getx_design_pattern/app/moduls/post/repository/post_repository_impl.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/splash/splash_binding.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/splash/splash_view.dart';
 
@@ -22,6 +24,7 @@ Future<void> main() async {
   await GetStorage.init();
   Get.lazyPut<ApiNetworkService>(() => ApiNetworkServiceImpl(), fenix: true);
   Get.lazyPut<AuthRepository>(() => AuthRepositoryImpl(), fenix: true);
+  Get.lazyPut<PostRepository>(() => PostRepositoryImpl(), fenix: true);
   runApp(const MyApp());
 }
 

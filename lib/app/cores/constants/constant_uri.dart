@@ -8,4 +8,6 @@ class ConstantUri {
 
   static const String refreshPath = "$baseUrl/api/oauth/refresh";
 
+  static const String listPostPath = "$baseUrl/api/app/post";
+
 }

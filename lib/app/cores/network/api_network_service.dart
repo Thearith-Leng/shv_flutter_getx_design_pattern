@@ -7,5 +7,5 @@ abstract class ApiNetworkService {
   Future<LoginResponse> login(LoginRequest req);
   Future<RegisterResponse> register(RegisterRequest req);
   Future<bool> refreshToken();
-  Future<dynamic> get(String url);
+  Future<dynamic> get(String uri);
 }
