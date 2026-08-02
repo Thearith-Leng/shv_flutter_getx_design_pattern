@@ -9,6 +9,32 @@ class HomeView extends GetView<HomeController> {
   Widget build(BuildContext context) {
     return Obx((){
       return Scaffold(
+        backgroundColor: Colors.white,
+        drawer: Drawer(
+          backgroundColor: Colors.red,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Container(
+                width: double.infinity,
+                height: 150,
+              ),
+              Column(
+                children: [
+                  ListTile(
+                    onTap: (){
+                      Navigator.pop(context);
+                      Get.toNamed("/posts");
+                    },
+                    leading: Icon(Icons.post_add, color: Colors.white, size: 32,),
+                    title: Text("List Post",  style: TextStyle(color: Colors.white,fontSize: 18),),
+                    trailing: Icon(Icons.navigate_next, color: Colors.white, size: 20,),
+                  )
+                ],
+              )
+            ],
+          ),
+        ),
         appBar: AppBar(
           iconTheme: IconThemeData(color: Colors.white),
           backgroundColor: Colors.red,

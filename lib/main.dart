@@ -9,6 +9,10 @@ import 'package:shv_flutter_getx_design_pattern/app/moduls/auth/repository/auth_
 import 'package:shv_flutter_getx_design_pattern/app/moduls/auth/repository/auth_repository_impl.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/home/home_binding.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/home/home_view.dart';
+import 'package:shv_flutter_getx_design_pattern/app/moduls/post/post_binding.dart';
+import 'package:shv_flutter_getx_design_pattern/app/moduls/post/post_view.dart';
+import 'package:shv_flutter_getx_design_pattern/app/moduls/auth/register/register_binding.dart';
+import 'package:shv_flutter_getx_design_pattern/app/moduls/auth/register/register_view.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/splash/splash_binding.dart';
 import 'package:shv_flutter_getx_design_pattern/app/moduls/splash/splash_view.dart';
 
@@ -16,8 +20,8 @@ import 'app/cores/network/api_network_service.dart';
 
 Future<void> main() async {
   await GetStorage.init();
-  Get.lazyPut<ApiNetworkService>(() => ApiNetworkServiceImpl());
-  Get.lazyPut<AuthRepository>(() => AuthRepositoryImpl());
+  Get.lazyPut<ApiNetworkService>(() => ApiNetworkServiceImpl(), fenix: true);
+  Get.lazyPut<AuthRepository>(() => AuthRepositoryImpl(), fenix: true);
   runApp(const MyApp());
 }
 
@@ -38,6 +42,8 @@ class MyApp extends StatelessWidget {
         GetPage(name: "/", page: ()=> SplashView(), binding: SplashBinding(), transition: Transition.rightToLeft),
         GetPage(name: "/home", page: ()=> HomeView(), binding: HomeBinding(), transition: Transition.rightToLeft),
         GetPage(name: "/login", page: ()=> LoginView(), binding: LoginBinding(), transition: Transition.rightToLeft),
+        GetPage(name: "/register", page: ()=> RegisterView(), binding: RegisterBinding(), transition: Transition.rightToLeft),
+        GetPage(name: "/posts", page: ()=> PostView(), binding: PostBinding(), transition: Transition.rightToLeft),
       ],
     );
   }

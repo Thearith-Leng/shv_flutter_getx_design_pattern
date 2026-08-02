@@ -8,7 +8,19 @@ class LoginController extends GetxController {
   var usernameController = TextEditingController().obs;
   var passwordController = TextEditingController().obs;
   var loading = false.obs;
+  var isPasswordHidden = true.obs;
   final authRepository = Get.find<AuthRepository>();
+
+  void togglePasswordVisibility() {
+    isPasswordHidden.value = !isPasswordHidden.value;
+  }
+
+  @override
+  void onClose(){
+    usernameController.value.dispose();
+    passwordController.value.dispose();
+    super.onClose();
+  }
 
   Future<void> onLogin() async {
     var username = usernameController.value.text;
